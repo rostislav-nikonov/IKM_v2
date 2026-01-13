@@ -1,0 +1,72 @@
+@model IEnumerable<IKM_v2.Models.OrderItem>
+
+@{
+    ViewData["Title"] = "Список позиций заказа";
+}
+
+<h1>Список позиций заказа</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Добавить позицию заказа</a>
+</p>
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Order)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Product)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Quantity)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.UnitPrice)
+            </th>
+            <th>
+                Общая стоимость
+            </th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+@if (Model != null && Model.Any())
+{
+    @foreach (var item in Model) {
+        <tr>
+            <td>
+                Заказ #@Html.DisplayFor(modelItem => item.OrderId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Product!.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Quantity)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.UnitPrice) ₽
+            </td>
+            <td>
+                @item.TotalPrice ₽
+            </td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">Детали</a>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Редактировать</a>
+                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Удалить</a>
+            </td>
+        </tr>
+    }
+}
+else
+{
+    <tr>
+        <td colspan="6" class="text-center">
+            <div class="alert alert-info mt-3">
+                <p>Позиции заказа пока не добавлены. Для добавления позиции перейдите в детали заказа и нажмите кнопку "Добавить позицию в заказ", или используйте кнопку выше.</p>
+            </div>
+        </td>
+    </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,6 @@
+@IKM_v2_HostAddress = http://localhost:5022
+
+GET {{IKM_v2_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
